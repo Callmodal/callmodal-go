@@ -2,7 +2,7 @@
 
 ## 0.1.0 (unreleased)
 
-First release of `callmodal.com/sdk/go`, the Go SDK (specs/26).
+First release of `callmodal.com/sdk/go`, the Go SDK.
 
 - `Client` with functional options (`WithAPIKey`, `WithBaseURL`, `WithOrgID`, `WithTimeout`, `WithMaxRetries`,
   `WithHTTPClient`, `WithHeader`) and environment defaults (`CALLMODAL_API_KEY`, `CALLMODAL_BASE_URL`).

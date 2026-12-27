@@ -354,7 +354,7 @@ func parseRetryAfter(value string, now time.Time) time.Duration {
 }
 
 // doJSON sends the request and decodes a JSON answer into out (when non-nil). With envelope, the answer's `data`
-// member is decoded (specs/31 section 1).
+// member is decoded.
 func (c *Client) doJSON(ctx context.Context, r *request, out any, envelope bool, opts []RequestOption) error {
 	_, body, err := c.send(ctx, r, opts, false, false)
 	if err != nil {

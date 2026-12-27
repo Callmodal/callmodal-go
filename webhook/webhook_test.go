@@ -19,7 +19,7 @@ type vector struct {
 	XWebhookSignature string   `json:"x_webhook_signature"`
 }
 
-// builtin is the specs/19 section 11 vector, so the package tests stand alone outside the repository.
+// builtin is one signed body, so the package tests stand alone outside the repository.
 var builtin = vector{
 	Name:              "single_secret_builtin",
 	Secrets:           []string{"whsec_test"},

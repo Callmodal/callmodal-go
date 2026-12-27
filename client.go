@@ -6,7 +6,7 @@
 //	call, err := client.Calls.Send(ctx, &callmodal.SendCallRequest{
 //		PhoneNumber: "+14155550123",
 //		Task:        callmodal.String("Confirm tomorrow's appointment."),
-//	})
+//	}, nil)
 //
 // Every method takes a context.Context first and a variadic list of RequestOption last. Resources live on the
 // client as services (client.Calls, client.Pathways, client.Webhooks, ...); each method maps to exactly one

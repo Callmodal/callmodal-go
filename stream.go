@@ -28,7 +28,7 @@ func (e ServerSentEvent) Decode(v any) error {
 	return decodeJSON([]byte(e.Data), v)
 }
 
-// CallLiveEvent is one event of Calls.EventsStream: the compat live event body (specs/19 section 5) plus Type, the
+// CallLiveEvent is one event of Calls.EventsStream: the compat live event body plus Type, the
 // SSE event name.
 type CallLiveEvent struct {
 	LiveEventWebhook
@@ -45,7 +45,7 @@ func (e ServerSentEvent) LiveEvent() (*CallLiveEvent, error) {
 	return out, nil
 }
 
-// OrgEvent decodes a Webhooks.EventsStream event (the envelope event body, specs/19 section 7).
+// OrgEvent decodes a Webhooks.EventsStream event (the envelope event body).
 func (e ServerSentEvent) OrgEvent() (*EnvelopeEventWebhook, error) {
 	out := new(EnvelopeEventWebhook)
 	if err := e.Decode(out); err != nil {

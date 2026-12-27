@@ -37,7 +37,7 @@ type ErrorDetail struct {
 	Details map[string]any `json:"details,omitempty"`
 }
 
-// Error is a non-2xx answer of the API. Both error bodies of specs/31 section 1 are parsed: the envelope body
+// Error is a non-2xx answer of the API. Both error bodies of the API are parsed: the envelope body
 // {"data": null, "errors": [...]} and the legacy body {"status": "error", "message": ..., "errors": [...]}.
 type Error struct {
 	// StatusCode is the HTTP status.

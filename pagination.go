@@ -7,7 +7,7 @@ import (
 	"net/url"
 )
 
-// Page is one page of a cursor-paginated list (specs/31 section 2).
+// Page is one page of a cursor-paginated list.
 type Page[T any] struct {
 	// Data holds the items of this page.
 	Data []T

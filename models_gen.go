@@ -17,7 +17,7 @@ type APIKeyCreate struct {
 	ExpiresAt *string `json:"expires_at,omitempty"`
 	// Label shown in the dashboard (1-100 characters).
 	Name string `json:"name"`
-	// Scopes of the new key (specs/04 §2.3); each must be one the caller holds. A list containing "*" is stored as ["*"].
+	// Scopes of the new key; each must be one the caller holds. A list containing "*" is stored as ["*"].
 	Scopes []string `json:"scopes,omitempty"`
 }
 
@@ -77,7 +77,7 @@ type APIKeyView struct {
 
 // AccountCreateRequest is the "AccountCreateRequest" schema.
 //
-// “POST /v1/accounts“ body (specs/16 §7.2).
+// “POST /v1/accounts“ body.
 type AccountCreateRequest struct {
 	Label *string `json:"label,omitempty"`
 	// The Telnyx API v2 key of the customer's account.
@@ -101,7 +101,7 @@ type AccountCreatedResponse struct {
 
 // AccountDeleteRequest is the "AccountDeleteRequest" schema.
 //
-// “POST /v1/accounts/delete“ body (specs/16 §7.4).
+// “POST /v1/accounts/delete“ body.
 type AccountDeleteRequest struct {
 	// The account's handle from `POST /v1/accounts`.
 	EncryptedKey string `json:"encrypted_key"`
@@ -225,7 +225,7 @@ type AgentKeyRequestCreate struct {
 	Email string `json:"email"`
 	// Why the agent needs the key (at most 500 characters).
 	Purpose *string `json:"purpose,omitempty"`
-	// Scopes the key should hold (specs/04 §2.3), excluding `*`, `billing:read`, `billing:write`, and `api_keys:write`.
+	// Scopes the key should hold, excluding `*`, `billing:read`, `billing:write`, and `api_keys:write`.
 	RequestedScopes []string `json:"requested_scopes"`
 }
 
@@ -300,7 +300,7 @@ type AgentUpdate struct {
 type AgentVersionCreate struct {
 	// 1-64 of `A-Za-z0-9._/-`; default `main`.
 	Branch *BranchName `json:"branch,omitempty"`
-	// Send Call defaults (specs/20 §4.1 names); request fields win.
+	// Send Call defaults; request fields win.
 	CallSettings map[string]any `json:"call_settings,omitempty"`
 	Changelog    *string        `json:"changelog,omitempty"`
 	// A live pathway of the org.
@@ -344,7 +344,7 @@ type AllowedDomains = []string
 
 // AnalysisSettings is the "AnalysisSettings" schema.
 //
-// Post-call analysis switches (specs/18-post-call-analysis.md).
+// Post-call analysis switches.
 type AnalysisSettings struct {
 	// Diarized re-transcription after the call; null means on whenever the call is recorded.
 	Retranscribe *bool `json:"retranscribe,omitempty"`
@@ -450,7 +450,7 @@ type AudioSpeechRequest struct {
 //
 // One audit entry: who did what to which resource, from where, and the redacted before/after values.
 type AuditLogView struct {
-	// One of the actions of specs/04 §13, e.g. `api_key.create`.
+	// One of the audited actions, e.g. `api_key.create`.
 	Action string `json:"action"`
 	// The user or API key id; null for system actions.
 	ActorID *string `json:"actor_id"`
@@ -481,7 +481,7 @@ type AutoRechargeBody struct {
 
 // AutoRechargeView is the "AutoRechargeView" schema.
 //
-// The org's auto-recharge settings (specs/24 §7).
+// The org's auto-recharge settings.
 type AutoRechargeView struct {
 	// Amount charged to the saved card per recharge; US dollars with six decimals, e.g. `12.500000`.
 	Amount  string `json:"amount"`
@@ -606,7 +606,7 @@ type BatchCSVError struct {
 
 // BatchCSVPreviewResponse is the "BatchCsvPreviewResponse" schema.
 //
-// What `POST /v2/batches/csv/preview` read (§2.1).
+// What `POST /v2/batches/csv/preview` read.
 type BatchCSVPreviewResponse struct {
 	// The first 20 rows as call objects (empty without `mapping`).
 	CallObjects []map[string]any `json:"call_objects"`
@@ -623,7 +623,7 @@ type BatchCSVPreviewResponse struct {
 
 // BatchCreateRequest is the "BatchCreateRequest" schema.
 //
-// The `POST /v2/batches/create` body (§2). Items stay raw objects; :func:`check_items` validates them.
+// The `POST /v2/batches/create` body. Items stay raw objects; :func:`check_items` validates them.
 type BatchCreateRequest struct {
 	// 1-100 000 Send Call bodies, each with `phone_number` (alias `calls`).
 	CallObjects []map[string]any `json:"call_objects"`
@@ -635,7 +635,7 @@ type BatchCreateRequest struct {
 	Global   map[string]any `json:"global,omitempty"`
 	Label    *string        `json:"label,omitempty"`
 	Schedule *BatchSchedule `json:"schedule,omitempty"`
-	// Batch phase webhooks (specs/19 §6).
+	// Batch phase webhooks.
 	StatusWebhook *string `json:"status_webhook,omitempty"`
 	// Validate only; the batch completes without dialing.
 	TestMode *bool `json:"test_mode,omitempty"`
@@ -643,7 +643,7 @@ type BatchCreateRequest struct {
 
 // BatchCreateResponse is the "BatchCreateResponse" schema.
 //
-// The created batch (§2 step 6).
+// The created batch.
 type BatchCreateResponse struct {
 	BatchID string `json:"batch_id"`
 	// Call objects in the batch, skipped ones included.
@@ -724,7 +724,7 @@ type BatchLogsResponse struct {
 
 // BatchSchedule is the "BatchSchedule" schema.
 //
-// When and how fast a batch dials (§3); stored in `batches.schedule`.
+// When and how fast a batch dials; stored in `batches.schedule`.
 type BatchSchedule struct {
 	// Pacing; null = none.
 	CallsPerMinute *int64 `json:"calls_per_minute,omitempty"`
@@ -755,7 +755,7 @@ type BatchSkippedItem struct {
 
 // BatchStatusWebhook is the "BatchStatusWebhook" schema.
 //
-// One batch phase (specs/19 §6): sent to the batch's `status_webhook` for `batch.created`,
+// One batch phase: sent to the batch's `status_webhook` for `batch.created`,
 // `batch.validating`, `batch.dispatching`, `batch.in_progress` and the terminal phase, in that order.
 type BatchStatusWebhook struct {
 	BatchID         string `json:"batch_id"`
@@ -782,7 +782,7 @@ type BatchStatusWebhook struct {
 
 // BatchStopRequest is the "BatchStopRequest" schema.
 //
-// The optional body of `POST /v2/batches/{batch_id}/stop` (§4.5); an empty body stops without hang-up.
+// The optional body of `POST /v2/batches/{batch_id}/stop`; an empty body stops without hang-up.
 type BatchStopRequest struct {
 	// Also end the batch's calls in flight (each receives `stop`).
 	HangupActive *bool `json:"hangup_active,omitempty"`
@@ -790,7 +790,7 @@ type BatchStopRequest struct {
 
 // BatchStopResponse is the "BatchStopResponse" schema.
 //
-// The answer of a stop (§4.5).
+// The answer of a stop.
 type BatchStopResponse struct {
 	BatchID string  `json:"batch_id"`
 	Message *string `json:"message,omitempty"`
@@ -829,7 +829,7 @@ type BatchTestValidation struct {
 
 // BatchValidateResponse is the "BatchValidateResponse" schema.
 //
-// The dry-run report of `POST /v2/batches/validate` (§2.0).
+// The dry-run report of `POST /v2/batches/validate`.
 type BatchValidateResponse struct {
 	// Dollars of credit the valid calls reserve (each call's hold for its max_duration).
 	EstimatedCost float64 `json:"estimated_cost"`
@@ -846,7 +846,7 @@ type BatchValidateResponse struct {
 
 // BillingSettings is the "BillingSettings" schema.
 //
-// Sub-account billing (specs/24 §9).
+// Sub-account billing.
 type BillingSettings struct {
 	// Child usage and holds are charged to the parent organization's credits.
 	BillToParent *bool `json:"bill_to_parent,omitempty"`
@@ -857,7 +857,7 @@ type BranchName = string
 
 // BrandRequest is the "BrandRequest" schema.
 //
-// “POST /v1/sms/10dlc/brands“: the brand registration fields (specs/21 §6).
+// “POST /v1/sms/10dlc/brands“: the brand registration fields.
 type BrandRequest struct {
 	BusinessContactEmail *string        `json:"business_contact_email,omitempty"`
 	City                 Text100        `json:"city"`
@@ -1111,7 +1111,7 @@ type CallListItem struct {
 	DispositionTag *string `json:"disposition_tag"`
 	// When the call ended.
 	EndAt *string `json:"end_at"`
-	// Why the call ended (specs/05 §9); `null` while active.
+	// Why the call ended; `null` while active.
 	EndReason *string `json:"end_reason"`
 	// Error description of a failed call.
 	ErrorMessage *string `json:"error_message"`
@@ -1190,7 +1190,7 @@ type CallListResponse struct {
 
 // CallObject is the "CallObject" schema.
 //
-// The full Call Object (specs/19 §4): the list item plus transcripts, logs, variables, and results.
+// The full Call Object: the list item plus transcripts, logs, variables, and results.
 type CallObject struct {
 	// Agent run by the call.
 	AgentID *string `json:"agent_id"`
@@ -1228,7 +1228,7 @@ type CallObject struct {
 	DispositionTag *string `json:"disposition_tag"`
 	// When the call ended.
 	EndAt *string `json:"end_at"`
-	// Why the call ended (specs/05 §9); `null` while active.
+	// Why the call ended; `null` while active.
 	EndReason *string `json:"end_reason"`
 	// Error description of a failed call.
 	ErrorMessage *string `json:"error_message"`
@@ -1338,7 +1338,7 @@ type CallingWindow struct {
 
 // CampaignRequest is the "CampaignRequest" schema.
 //
-// “POST /v1/sms/10dlc/campaigns“ (specs/21 §6).
+// “POST /v1/sms/10dlc/campaigns“.
 type CampaignRequest struct {
 	AgeGated         *bool     `json:"age_gated,omitempty"`
 	BrandID          string    `json:"brand_id"`
@@ -1755,7 +1755,7 @@ const (
 
 // ComplianceSettings is the "ComplianceSettings" schema.
 //
-// Calling hours, DNC inheritance, and disclosure policies (specs/23-guardrails-and-compliance.md §2).
+// Calling hours, DNC inheritance, and disclosure policies.
 type ComplianceSettings struct {
 	// When the AI-disclosure guard rail is added to calls.
 	AiDisclosurePolicy *string `json:"ai_disclosure_policy,omitempty"`
@@ -1984,7 +1984,7 @@ type ConversationTakeoverView struct {
 
 // ConversationView is the "ConversationView" schema.
 //
-// The §9 Conversation object (without messages) with its newest message (“null“ without messages).
+// The Conversation object (without messages) with its newest message (“null“ without messages).
 type ConversationView struct {
 	AgentID        *string              `json:"agent_id"`
 	AgentNumber    *string              `json:"agent_number"`
@@ -2115,7 +2115,7 @@ const (
 
 // CustomCodeConfig is the "CustomCodeConfig" schema.
 //
-// Custom Code node config (§3.2.8; runtime specs/13 §8, timeout default 1 000 ms, max 5 000).
+// Custom Code node config.
 type CustomCodeConfig struct {
 	Code             *string  `json:"code,omitempty"`
 	Language         *string  `json:"language,omitempty"`
@@ -2145,7 +2145,7 @@ func (v *CustomCodeConfig) UnmarshalJSON(data []byte) error {
 
 // CustomComponent is the "CustomComponent" schema.
 //
-// A component the engine may render with “{"component": name, "props": {...}}“ (specs/22 §3).
+// A component the engine may render with “{"component": name, "props": {...}}“.
 type CustomComponent struct {
 	Name string `json:"name"`
 	// The JSON Schema of the component's props.
@@ -2374,7 +2374,7 @@ type DuplicateBody struct {
 
 // DynamicDataSpec is the "DynamicDataSpec" schema.
 //
-// A pre-call (or per-turn) HTTP fetch whose extracted values become variables (specs/13 §7).
+// A pre-call (or per-turn) HTTP fetch whose extracted values become variables.
 type DynamicDataSpec struct {
 	Body            JSONValue          `json:"body,omitempty"`
 	Cache           *bool              `json:"cache,omitempty"`
@@ -2389,7 +2389,7 @@ type DynamicDataSpec struct {
 
 // EdgeData is the "EdgeData" schema.
 //
-// Edge routing data (§3.2).
+// Edge routing data.
 type EdgeData struct {
 	AlwaysPick  *bool   `json:"alwaysPick,omitempty"`
 	Description *string `json:"description,omitempty"`
@@ -2422,7 +2422,7 @@ type Email = string
 
 // EndCallConfig is the "EndCallConfig" schema.
 //
-// End Call node config (§3.2.3).
+// End Call node config.
 type EndCallConfig struct {
 	Speech       *string `json:"speech,omitempty"`
 	SpeechMode   *string `json:"speechMode,omitempty"`
@@ -2495,7 +2495,7 @@ type EnumValue = string
 
 // EnvelopeEventWebhook is the "EnvelopeEventWebhook" schema.
 //
-// The envelope (specs/19 §7) org webhook endpoints, SMS conversation and widget webhooks receive, and
+// The envelope org webhook endpoints, SMS conversation and widget webhooks receive, and
 // the per-call webhook when the org setting `webhook_format` is `envelope`.
 type EnvelopeEventWebhook struct {
 	BatchID        *string `json:"batch_id"`
@@ -2503,12 +2503,12 @@ type EnvelopeEventWebhook struct {
 	ConversationID *string `json:"conversation_id"`
 	// UTC ISO 8601 with milliseconds and `Z`.
 	CreatedAt string `json:"created_at"`
-	// The Call Object for `call.completed`, the live event body for other call events, the batch status body for `batch.*` events, else the event's own `data` (specs/19 §2).
+	// The Call Object for `call.completed`, the live event body for other call events, the batch status body for `batch.*` events, else the event's own `data`.
 	Data any `json:"data"`
 	// The event id (also `X-CM-Event-Id`).
 	ID    string `json:"id"`
 	OrgID string `json:"org_id"`
-	// The event type (specs/19 §2).
+	// The event type.
 	Type EventType `json:"type"`
 }
 
@@ -2912,7 +2912,7 @@ type ExternalID = string
 
 // ExtractVar is the "ExtractVar" schema.
 //
-// A variable the engine extracts from the conversation at a node (§5.3).
+// A variable the engine extracts from the conversation at a node.
 type ExtractVar struct {
 	Description *string `json:"description,omitempty"`
 	Name        string  `json:"name"`
@@ -3080,7 +3080,7 @@ type FunnelView struct {
 
 // GuardRail is the "GuardRail" schema.
 //
-// One guard rail (specs/23 §1.1); `config` is kept as sent after `parse_rail_config` accepted it.
+// One guard rail; `config` is kept as sent after `parse_rail_config` accepted it.
 type GuardRail struct {
 	Action *GuardRailAction `json:"action,omitempty"`
 	// Custom rails only: whose messages are checked (default "user").
@@ -3093,8 +3093,7 @@ type GuardRail struct {
 
 // GuardRailAction is the "GuardRailAction" schema.
 //
-// What a triggered rail does (specs/23 §1.1); `none` (specs/05) and `log` (specs/23) both only record
-// (Decision P12-T06a).
+// What a triggered rail does; `none` and `log` both only record.
 type GuardRailAction struct {
 	NodeID      *string `json:"node_id,omitempty"`
 	PhoneNumber *string `json:"phone_number,omitempty"`
@@ -3105,7 +3104,7 @@ type GuardRailAction struct {
 
 // GuardRailConfig is the "GuardRailConfig" schema.
 //
-// A default guard rail (specs/23-guardrails-and-compliance.md §1.1); other keys are kept as sent.
+// A default guard rail; other keys are kept as sent.
 type GuardRailConfig struct {
 	// Guard rail type.
 	Type string `json:"type"`
@@ -3197,7 +3196,7 @@ type ImportBody struct {
 	GlobalConfig map[string]JSONValue `json:"global_config,omitempty"`
 	// Pathway name; default `Imported pathway`.
 	Name *string `json:"name,omitempty"`
-	// Every node; compat node type aliases are accepted (specs/11 §3.3).
+	// Every node; compat node type aliases are accepted.
 	Nodes []map[string]JSONValue `json:"nodes"`
 }
 
@@ -3215,7 +3214,7 @@ type Imported struct {
 
 // InboundDeleteRequest is the "InboundDeleteRequest" schema.
 //
-// Detach one imported (or BYO-purchased) number from the platform (specs/16 §5.6).
+// Detach one imported (or BYO-purchased) number from the platform.
 type InboundDeleteRequest struct {
 	// The `encrypted_key` of the account holding the number.
 	EncryptedKey string `json:"encrypted_key"`
@@ -3241,7 +3240,7 @@ type InboundInsertFailure struct {
 
 // InboundInsertRequest is the "InboundInsertRequest" schema.
 //
-// Import numbers the customer owns in a BYO Telnyx account (specs/16 §5.6).
+// Import numbers the customer owns in a BYO Telnyx account.
 type InboundInsertRequest struct {
 	// The `encrypted_key` of `POST /v1/accounts`.
 	EncryptedKey string `json:"encrypted_key"`
@@ -3260,7 +3259,7 @@ type InboundInsertResponse struct {
 
 // InboundLabelRequest is the "InboundLabelRequest" schema.
 //
-// Set or clear (“null“) a number's label (specs/16 §5.4).
+// Set or clear (“null“) a number's label.
 type InboundLabelRequest struct {
 	// At most 64 characters; `null` clears the label.
 	Label *string `json:"label"`
@@ -3270,7 +3269,7 @@ type InboundLabelRequest struct {
 
 // InboundLabelResponse is the "InboundLabelResponse" schema.
 //
-// The label was saved (specs/16 §5.4).
+// The label was saved.
 type InboundLabelResponse struct {
 	Label *string `json:"label"`
 	// E.164.
@@ -3280,7 +3279,7 @@ type InboundLabelResponse struct {
 
 // InboundListResponse is the "InboundListResponse" schema.
 //
-// The org's numbers (specs/16 §5.1).
+// The org's numbers.
 type InboundListResponse struct {
 	InboundNumbers []InboundNumberView `json:"inbound_numbers"`
 	Status         *string             `json:"status,omitempty"`
@@ -3288,7 +3287,7 @@ type InboundListResponse struct {
 
 // InboundNumberResponse is the "InboundNumberResponse" schema.
 //
-// One number, flattened into the envelope (specs/16 §5.2).
+// One number, flattened into the envelope.
 type InboundNumberResponse struct {
 	AgentID *string `json:"agent_id,omitempty"`
 	// True for a number of your own carrier: a BYO Telnyx account or a SIP trunk.
@@ -3334,8 +3333,7 @@ func (v *InboundNumberResponse) UnmarshalJSON(data []byte) error {
 
 // InboundNumberView is the "InboundNumberView" schema.
 //
-// One number: its columns plus every configuration key that was set, flattened (specs/16 §5.1,
-// Decision P10-T03a); the lifecycle status is “number_status“.
+// One number: its columns plus every configuration key that was set, flattened; the lifecycle status is “number_status“.
 type InboundNumberView struct {
 	AgentID *string `json:"agent_id,omitempty"`
 	// True for a number of your own carrier: a BYO Telnyx account or a SIP trunk.
@@ -3380,7 +3378,7 @@ func (v *InboundNumberView) UnmarshalJSON(data []byte) error {
 
 // InboundReleaseResponse is the "InboundReleaseResponse" schema.
 //
-// The release started: the number is “releasing“ until “number.released“ fires (specs/16 §5.5).
+// The release started: the number is “releasing“ until “number.released“ fires.
 type InboundReleaseResponse struct {
 	Message *string `json:"message,omitempty"`
 	Status  *string `json:"status,omitempty"`
@@ -3388,12 +3386,11 @@ type InboundReleaseResponse struct {
 
 // InboundSMSRequest is the "InboundSmsRequest" schema.
 //
-// Attach or detach the number's SMS capability and merge its SMS configuration (specs/16 §5.7, Decision
-// 2026-12-05 P16-T09a).
+// Attach or detach the number's SMS capability and merge its SMS configuration.
 type InboundSMSRequest struct {
 	// The carrier capability: the number on a messaging profile with `sms` and `mms`.
 	Enabled bool `json:"enabled"`
-	// Any subset of SmsNumberConfig (specs/21 §3) merged at the top level (`null` clears a key); `enabled` here makes the agent answer inbound SMS. `ten_dlc_campaign_id` and `tollfree_verification` cannot be set.
+	// Any subset of SmsNumberConfig merged at the top level (`null` clears a key); `enabled` here makes the agent answer inbound SMS. `ten_dlc_campaign_id` and `tollfree_verification` cannot be set.
 	SMSConfig map[string]JSONValue `json:"sms_config,omitempty"`
 }
 
@@ -3417,7 +3414,7 @@ type InboundSMSResponse struct {
 
 // InboundUpdateResponse is the "InboundUpdateResponse" schema.
 //
-// The configuration was saved (specs/16 §5.3).
+// The configuration was saved.
 type InboundUpdateResponse struct {
 	Inbound InboundNumberView `json:"inbound"`
 	Message *string           `json:"message,omitempty"`
@@ -3724,7 +3721,7 @@ type KBChatMessage struct {
 
 // KBChatRequest is the "KbChatRequest" schema.
 //
-// A question answered from one knowledge base (specs/14 §8); “history“ holds at most 10 messages.
+// A question answered from one knowledge base; “history“ holds at most 10 messages.
 type KBChatRequest struct {
 	History []KBChatMessage `json:"history,omitempty"`
 	Message string          `json:"message"`
@@ -3746,8 +3743,7 @@ type KBChatSourceView struct {
 // KBCrawlRequest is the "KbCrawlRequest" schema.
 //
 // Web page documents added to “kb_id“ or to a new knowledge base named “name“ (else after the first
-// URL): exactly one of “urls“ (those pages) or “start_url“ (a same-site crawl from it, Decision
-// P08-T09c3); “max_pages“, “max_depth“ and the patterns belong to the “start_url“ form.
+// URL): exactly one of “urls“ (those pages) or “start_url“ (a same-site crawl from it); “max_pages“, “max_depth“ and the patterns belong to the “start_url“ form.
 type KBCrawlRequest struct {
 	// Glob patterns a discovered link must not match.
 	ExcludePatterns []string `json:"exclude_patterns,omitempty"`
@@ -3786,7 +3782,7 @@ type KBDiscovery struct {
 
 // KBDocumentView is the "KbDocumentView" schema.
 //
-// A document of a knowledge base (specs/14 §2 “KbDocument“).
+// A document of a knowledge base.
 type KBDocumentView struct {
 	CreatedAt string  `json:"created_at"`
 	Error     *string `json:"error"`
@@ -3874,7 +3870,7 @@ type KnowledgeBaseUpdate struct {
 
 // KnowledgeBaseView is the "KnowledgeBaseView" schema.
 //
-// A knowledge base (specs/14 §2 “KnowledgeBase“).
+// A knowledge base.
 type KnowledgeBaseView struct {
 	ChunkCount    int64  `json:"chunk_count"`
 	CreatedAt     string `json:"created_at"`
@@ -3891,7 +3887,7 @@ type KnowledgeBaseView struct {
 
 // LLMSettings is the "LlmSettings" schema.
 //
-// Per-org LLM override and dialogue limits (specs/10-llm-gateway.md).
+// Per-org LLM override and dialogue limits.
 type LLMSettings struct {
 	// Allow per-call `model` values outside the platform model allowlist.
 	AllowModelOverride *bool `json:"allow_model_override,omitempty"`
@@ -3915,8 +3911,7 @@ type LLMSettings struct {
 
 // LastMessageView is the "LastMessageView" schema.
 //
-// The newest message of a thread (“created_at“, then “id“), masked like message bodies
-// (Decision P17-T09b1).
+// The newest message of a thread (“created_at“, then “id“), masked like message bodies.
 type LastMessageView struct {
 	Body      string `json:"body"`
 	CreatedAt string `json:"created_at"`
@@ -4018,16 +4013,16 @@ type LimitsView struct {
 
 // LiveEventWebhook is the "LiveEventWebhook" schema.
 //
-// A live call event (specs/19 §5, format `compat-live`): sent to the per-call `webhook` for each event
+// A live call event: sent to the per-call `webhook` for each event
 // whose key is in the call's `webhook_events`, and as envelope `data` for call events.
 type LiveEventWebhook struct {
 	// The call the event belongs to.
 	CallID *string `json:"call_id"`
-	// The call event category (specs/19 §2).
+	// The call event category.
 	Category string `json:"category"`
 	// UTC ISO 8601 with milliseconds and `Z`.
 	CreatedAt string `json:"created_at"`
-	// The event's data (specs/19 §2 lists the keys per type).
+	// The event's data.
 	Data map[string]JSONValue `json:"data"`
 	// Severity of the event.
 	Level string `json:"level"`
@@ -4076,7 +4071,7 @@ type MeView struct {
 	// Environments (`live`, `test`) of the org's active (unrevoked, unexpired) API keys, sorted; `["test"]` means the org only has test keys (the dashboard test-mode banner).
 	KeyEnvironments []string   `json:"key_environments"`
 	Org             OrgSummary `json:"org"`
-	// Held permissions (specs/04 §3.3), sorted; API keys with '*' hold every permission that is not session-only, other keys none.
+	// Held permissions, sorted; API keys with '*' hold every permission that is not session-only, other keys none.
 	Permissions   []string      `json:"permissions"`
 	PrincipalType PrincipalType `json:"principal_type"`
 	// The member role of a session principal; null for API keys.
@@ -4144,7 +4139,7 @@ type MemoryContact struct {
 
 // MemoryContext is the "MemoryContext" schema.
 //
-// The prompt block a call would inject (specs/20 §2.4), empty when there is nothing to say.
+// The prompt block a call would inject, empty when there is nothing to say.
 type MemoryContext struct {
 	Context string `json:"context"`
 }
@@ -4218,7 +4213,7 @@ type MemoryView struct {
 
 // MessageView is the "MessageView" schema.
 //
-// The §9 Message object; “media_urls“ are signed (“s3://“ values presigned for one hour).
+// The Message object; “media_urls“ are signed (“s3://“ values presigned for one hour).
 type MessageView struct {
 	Body      string    `json:"body"`
 	CreatedAt string    `json:"created_at"`
@@ -4259,7 +4254,7 @@ type ModelName = string
 
 // ModelOptions is the "ModelOptions" schema.
 //
-// Per-node model options; “None“ inherits global/call/org/platform values (§13).
+// Per-node model options; “None“ inherits global/call/org/platform values.
 type ModelOptions struct {
 	BlockInterruptions    *bool   `json:"block_interruptions,omitempty"`
 	Interruptibility      *int64  `json:"interruptibility,omitempty"`
@@ -4375,7 +4370,7 @@ type NumberPoolCreate struct {
 	Name PoolName `json:"name"`
 	// Active voice numbers of the org on the platform account (E.164), at most 100.
 	PhoneNumbers []RawNumber `json:"phone_numbers,omitempty"`
-	// How a call picks its caller ID among the members (specs/16 §6.3).
+	// How a call picks its caller ID among the members.
 	Strategy *string `json:"strategy,omitempty"`
 }
 
@@ -4431,7 +4426,7 @@ type NumberPoolPatch struct {
 	MaxCallsPerNumberPerDay *MaxCalls `json:"max_calls_per_number_per_day,omitempty"`
 	// Unique within the org, 1-100 characters.
 	Name *PoolName `json:"name,omitempty"`
-	// How a call picks its caller ID among the members (specs/16 §6.3).
+	// How a call picks its caller ID among the members.
 	Strategy *string `json:"strategy,omitempty"`
 }
 
@@ -4450,8 +4445,7 @@ type NumberPoolView struct {
 
 // NumberPurchaseRequest is the "NumberPurchaseRequest" schema.
 //
-// “POST /numbers/purchase“ body (specs/16 §3). Every key not listed here is an InboundConfig field
-// (§4) configuring the number at purchase; the service validates them together.
+// “POST /numbers/purchase“ body. Every key not listed here is an InboundConfig field configuring the number at purchase; the service validates them together.
 type NumberPurchaseRequest struct {
 	// Buy the first available number in this area code (ignored with `phone_number`).
 	AreaCode *string `json:"area_code,omitempty"`
@@ -4807,7 +4801,7 @@ type OrgView struct {
 	PlanID                 string    `json:"plan_id"`
 	RecordingRetentionDays int64     `json:"recording_retention_days"`
 	RetentionDays          int64     `json:"retention_days"`
-	// Every org setting, defaults filled (specs/04 §7).
+	// Every org setting, defaults filled.
 	Settings  OrgSettings `json:"settings"`
 	Slug      string      `json:"slug"`
 	Status    string      `json:"status"`
@@ -4857,7 +4851,7 @@ type OwnershipTransferred struct {
 
 // Pagination is the "Pagination" schema.
 //
-// Where the next page starts (specs/31-error-catalog.md §2).
+// Where the next page starts.
 type Pagination struct {
 	// Whether another page follows.
 	HasMore bool `json:"has_more"`
@@ -4874,15 +4868,15 @@ type PassThreshold = float64
 type PathwayCreate struct {
 	// Free text; default empty.
 	Description *string `json:"description,omitempty"`
-	// Every edge of the graph (specs/11 §3.3); replaces the stored array.
+	// Every edge of the graph; replaces the stored array.
 	Edges []map[string]JSONValue `json:"edges,omitempty"`
 	// Folder of the pathway; null = root.
 	FolderID *string `json:"folder_id,omitempty"`
-	// Graph-wide settings (specs/11 §3.4); replaces the stored object.
+	// Graph-wide settings; replaces the stored object.
 	GlobalConfig map[string]JSONValue `json:"global_config,omitempty"`
 	// Pathway name (1-200 characters).
 	Name string `json:"name"`
-	// Every node of the graph (specs/11 §3.1); replaces the stored array.
+	// Every node of the graph; replaces the stored array.
 	Nodes []map[string]JSONValue `json:"nodes,omitempty"`
 }
 
@@ -4980,7 +4974,7 @@ type PathwayListItem struct {
 
 // PathwayLog is the "PathwayLog" schema.
 //
-// One assistant turn of a pathway call (specs/11 §12); every key present, `null` when not applicable.
+// One assistant turn of a pathway call; every key present, `null` when not applicable.
 type PathwayLog struct {
 	// When the turn was recorded (UTC, milliseconds).
 	CreatedAt string `json:"created_at"`
@@ -5004,7 +4998,7 @@ type PathwayLog struct {
 
 // PathwayNodeData is the "PathwayNodeData" schema.
 //
-// Every “data“ field of §3.1 with its default.
+// Every “data“ field with its default.
 type PathwayNodeData struct {
 	Condition              *string                `json:"condition,omitempty"`
 	ConditionExamples      []ConditionExample     `json:"conditionExamples,omitempty"`
@@ -5073,17 +5067,17 @@ type PathwayTag struct {
 // “POST /v1/pathway/{pathway_id}“: every field optional; a sent graph part replaces the stored one.
 type PathwayUpdate struct {
 	Description *string `json:"description,omitempty"`
-	// Every edge of the graph (specs/11 §3.3); replaces the stored array.
+	// Every edge of the graph; replaces the stored array.
 	Edges []map[string]JSONValue `json:"edges,omitempty"`
 	// Optimistic concurrency: the graph_hash of the draft as loaded; a stale hash is 409.
 	ExpectedGraphHash *string `json:"expected_graph_hash,omitempty"`
 	// Move to this folder; null = root.
 	FolderID *string `json:"folder_id,omitempty"`
-	// Graph-wide settings (specs/11 §3.4); replaces the stored object.
+	// Graph-wide settings; replaces the stored object.
 	GlobalConfig map[string]JSONValue `json:"global_config,omitempty"`
 	// Pathway name (1-200 characters).
 	Name *string `json:"name,omitempty"`
-	// Every node of the graph (specs/11 §3.1); replaces the stored array.
+	// Every node of the graph; replaces the stored array.
 	Nodes []map[string]JSONValue `json:"nodes,omitempty"`
 }
 
@@ -5102,13 +5096,13 @@ type PathwayUpdated struct {
 //
 // “POST /v1/pathway/{pathway_id}/validate“: graph parts not sent come from the draft.
 type PathwayValidate struct {
-	// Every edge of the graph (specs/11 §3.3); replaces the stored array.
+	// Every edge of the graph; replaces the stored array.
 	Edges []map[string]JSONValue `json:"edges,omitempty"`
-	// Graph-wide settings (specs/11 §3.4); replaces the stored object.
+	// Graph-wide settings; replaces the stored object.
 	GlobalConfig map[string]JSONValue `json:"global_config,omitempty"`
 	// Severity table to apply.
 	Mode *string `json:"mode,omitempty"`
-	// Every node of the graph (specs/11 §3.1); replaces the stored array.
+	// Every node of the graph; replaces the stored array.
 	Nodes []map[string]JSONValue `json:"nodes,omitempty"`
 }
 
@@ -5146,7 +5140,7 @@ type PendingSetup struct {
 //
 // A new persona with its draft version 1.
 type PersonaCreate struct {
-	// A PersonaConfig object (specs/20 §3.1): `name` and `runner` are required.
+	// A PersonaConfig object: `name` and `runner` are required.
 	Config map[string]any `json:"config"`
 	// At most 2000 characters.
 	Description *PersonaDescription `json:"description,omitempty"`
@@ -5215,7 +5209,7 @@ type PersonaRevert struct {
 //
 // Changes to the persona and its draft; a sent “config“ replaces the draft config whole.
 type PersonaUpdate struct {
-	// A PersonaConfig object (specs/20 §3.1): `name` and `runner` are required.
+	// A PersonaConfig object: `name` and `runner` are required.
 	Config map[string]any `json:"config,omitempty"`
 	// At most 2000 characters.
 	Description *PersonaDescription `json:"description,omitempty"`
@@ -5322,7 +5316,7 @@ type PostCallEvals struct {
 
 // PressButtonConfig is the "PressButtonConfig" schema.
 //
-// Press Button node config (§3.2.5): “w“ = 0.5 s pause, “W“ = 1 s.
+// Press Button node config: “w“ = 0.5 s pause, “W“ = 1 s.
 type PressButtonConfig struct {
 	Digits         string  `json:"digits"`
 	DurationMillis *int64  `json:"durationMillis,omitempty"`
@@ -5435,7 +5429,7 @@ type PublicThreadMessage struct {
 type PublishBody struct {
 	// Environment pin to move.
 	Environment *string `json:"environment,omitempty"`
-	// Run the regression suite before publishing (specs/12 §4 step 2); false never skips a suite whose run_on_publish is set.
+	// Run the regression suite before publishing; false never skips a suite whose run_on_publish is set.
 	RunRegression *bool `json:"run_regression,omitempty"`
 	// Version to publish; default the draft.
 	VersionNumber *int64 `json:"version_number,omitempty"`
@@ -5445,7 +5439,7 @@ type PublishBody struct {
 //
 // “POST /v1/pathway/{pathway_id}/publish“ result: “success“ when the version is published, or
 // “pending_regression“ while a blocking regression run gates it (“published_version“ null until the
-// worker publishes; specs/12 §4 Decision P07-T11e2).
+// worker publishes).
 type Published struct {
 	DraftVersion int64  `json:"draft_version"`
 	Environment  string `json:"environment"`
@@ -5491,7 +5485,7 @@ type RecordingResponse struct {
 
 // RedactionSettings is the "RedactionSettings" schema.
 //
-// Real-time PII/PCI redaction (specs/23-guardrails-and-compliance.md §6).
+// Real-time PII/PCI redaction.
 type RedactionSettings struct {
 	// Redact entity spans in stored transcripts in real time.
 	Enabled *bool `json:"enabled,omitempty"`
@@ -5523,7 +5517,7 @@ type RegressionSaved struct {
 
 // RegressionSettings is the "RegressionSettings" schema.
 //
-// A pathway's regression suite settings (specs/12 §9; Decision P07-T11e1 there): whether a publish runs
+// A pathway's regression suite settings: whether a publish runs
 // the suite, whether a failing suite blocks it, whether the suite adds simulations, and the scenarios those
 // simulations play (one conversation each).
 type RegressionSettings struct {
@@ -5611,7 +5605,7 @@ func (v *ResponsePathway) UnmarshalJSON(data []byte) error {
 
 // RetrievalHitView is the "RetrievalHitView" schema.
 //
-// One search result (specs/14 §7 “RetrievalHit“), best first by reciprocal-rank-fusion “score“.
+// One search result, best first by reciprocal-rank-fusion “score“.
 type RetrievalHitView struct {
 	ChunkID      string   `json:"chunk_id"`
 	Content      string   `json:"content"`
@@ -5636,7 +5630,7 @@ const (
 
 // RetryPolicy is the "RetryPolicy" schema.
 //
-// Retries of a batch item by call outcome (§3).
+// Retries of a batch item by call outcome.
 type RetryPolicy struct {
 	// Delay before attempt 2, 3, 4 … (the last value repeats); each 5-10080.
 	BackoffMinutes []int64 `json:"backoff_minutes,omitempty"`
@@ -5726,7 +5720,7 @@ type RunDetail struct {
 	FinishedAt *string `json:"finished_at"`
 	Kind       string  `json:"kind"`
 	PathwayID  string  `json:"pathway_id"`
-	// The publish a regression run belongs to and its outcome (specs/12 §4).
+	// The publish a regression run belongs to and its outcome.
 	Publish       map[string]JSONValue `json:"publish,omitempty"`
 	Results       []JSONValue          `json:"results"`
 	RunID         string               `json:"run_id"`
@@ -5754,7 +5748,7 @@ type RunListItem struct {
 	FinishedAt *string `json:"finished_at"`
 	Kind       string  `json:"kind"`
 	PathwayID  string  `json:"pathway_id"`
-	// The publish a regression run belongs to and its outcome (specs/12 §4).
+	// The publish a regression run belongs to and its outcome.
 	Publish       map[string]JSONValue `json:"publish,omitempty"`
 	RunID         string               `json:"run_id"`
 	StartedAt     *string              `json:"started_at"`
@@ -5961,7 +5955,7 @@ const (
 
 // SMSConfig is the "SmsConfig" schema.
 //
-// SMS node config (§3.2.4); “from_“ “None“ = the call's agent number.
+// SMS node config; “from_“ “None“ = the call's agent number.
 type SMSConfig struct {
 	ContinueOnFailure *bool   `json:"continueOnFailure,omitempty"`
 	From              *string `json:"from,omitempty"`
@@ -6001,7 +5995,7 @@ type SMSNumberView struct {
 
 // SMSSendRequest is the "SmsSendRequest" schema.
 //
-// The “POST /v1/sms/send“ body (§2). “start_node_id“ and “pathway_version“ without “pathway_id“
+// The “POST /v1/sms/send“ body. “start_node_id“ and “pathway_version“ without “pathway_id“
 // are ignored; “content_sid“ is an alias of “template_id“ (read :attr:`template`). The runner rule is
 // :meth:`runner_problem`, checked by the API (“RUNNER_CONFLICT“), not by validation.
 type SMSSendRequest struct {
@@ -6043,7 +6037,7 @@ type SMSSendView struct {
 
 // SMSSettings is the "SmsSettings" schema.
 //
-// Outbound SMS encoding (specs/21-messaging-sms.md).
+// Outbound SMS encoding.
 type SMSSettings struct {
 	// Replace curly quotes, dashes, and ellipses so messages stay GSM-7.
 	SmartEncoding *bool `json:"smart_encoding,omitempty"`
@@ -6131,7 +6125,7 @@ type ScenarioBody struct {
 
 // SchedulingConfig is the "SchedulingConfig" schema.
 //
-// Scheduling node config (§3.2.7).
+// Scheduling node config.
 type SchedulingConfig struct {
 	AvailabilityURL     *string           `json:"availabilityUrl,omitempty"`
 	BookingURL          *string           `json:"bookingUrl,omitempty"`
@@ -6172,8 +6166,7 @@ type SchemaName = string
 
 // SecureInputConfig is the "SecureInputConfig" schema.
 //
-// “secureInput“: a secure keypad capture after the node's reply (specs/23 §6.4, Decision P12-T07d2b
-// under specs/11 §3.2.1). “name“ is the vault key read as “{{secure.<name>}}“.
+// “secureInput“: a secure keypad capture after the node's reply. “name“ is the vault key read as “{{secure.<name>}}“.
 type SecureInputConfig struct {
 	MaxDigits  *int64  `json:"maxDigits,omitempty"`
 	Name       string  `json:"name"`
@@ -6204,7 +6197,7 @@ type SemverText = string
 
 // SendCallRequest is the "SendCallRequest" schema.
 //
-// The full Send Call body: runner selection (§3.1) and the destination on top of `CallParameters`.
+// The full Send Call body: runner selection and the destination on top of `CallParameters`.
 type SendCallRequest struct {
 	// Agent runner; not with persona_id, pathway_id or task. Needs an org-scoped key.
 	AgentID *string `json:"agent_id,omitempty"`
@@ -6258,7 +6251,7 @@ type SendCallRequest struct {
 	Keywords []string `json:"keywords,omitempty"`
 	// Alias for KB-<uuid> entries in tools.
 	KnowledgeBaseIDs []string `json:"knowledge_base_ids,omitempty"`
-	// STT/TTS language code (specs/08 §5).
+	// STT/TTS language code.
 	Language *string `json:"language,omitempty"`
 	// Legacy alias of dialing_strategy local.
 	LocalDialing *bool `json:"local_dialing,omitempty"`
@@ -6865,8 +6858,7 @@ const (
 
 // TollfreeVerificationRequest is the "TollfreeVerificationRequest" schema.
 //
-// “POST /v1/sms/tollfree_verifications“: the Telnyx toll-free verification fields in snake_case
-// (specs/21 §7). “webhookUrl“ (the platform polls) and “campaignVerifyAuthorizationToken“ (political
+// “POST /v1/sms/tollfree_verifications“: the Telnyx toll-free verification fields in snake_case. “webhookUrl“ (the platform polls) and “campaignVerifyAuthorizationToken“ (political
 // messaging is out of scope) are not exposed.
 type TollfreeVerificationRequest struct {
 	AdditionalInformation       CmDomainTollfreeText  `json:"additional_information"`
@@ -6914,7 +6906,7 @@ type TollfreeVerificationView struct {
 
 // ToolCreate is the "ToolCreate" schema.
 //
-// “POST /v1/tools“: a tool definition (specs/13 §2).
+// “POST /v1/tools“: a tool definition.
 type ToolCreate struct {
 	Body JSONValue `json:"body,omitempty"`
 	// When the LLM should call the tool.
@@ -7150,7 +7142,7 @@ type TranscriptTokenResponse struct {
 
 // TransferConfig is the "TransferConfig" schema.
 //
-// Transfer Call node config (§3.2.2).
+// Transfer Call node config.
 type TransferConfig struct {
 	CallerIDMode *string       `json:"callerIdMode,omitempty"`
 	Mode         *string       `json:"mode,omitempty"`
@@ -7189,7 +7181,7 @@ type TransferOwnershipRequest struct {
 
 // TransferPathwayConfig is the "TransferPathwayConfig" schema.
 //
-// Transfer Pathway node config (§3.2.6); “node_id“ “None“ = the target's start node.
+// Transfer Pathway node config; “node_id“ “None“ = the target's start node.
 type TransferPathwayConfig struct {
 	CarryVariables *bool   `json:"carryVariables,omitempty"`
 	NodeID         *string `json:"nodeId,omitempty"`
@@ -7372,7 +7364,7 @@ const (
 
 // ValidationView is the "ValidationView" schema.
 //
-// The validation result (specs/11 §11): “valid“ is false only when an error-severity issue exists.
+// The validation result: “valid“ is false only when an error-severity issue exists.
 type ValidationView struct {
 	// Issues with `code`, `message`, `node_id`?, `edge_id`?.
 	Errors   []map[string]string `json:"errors"`
@@ -7602,7 +7594,7 @@ type VoiceList struct {
 // VoicePreviewRequest is the "VoicePreviewRequest" schema.
 //
 // “POST /v1/voices/{voice_id}/sample“: the text to speak, optional settings over the org's effective
-// settings of the voice, and the audio format (specs/15 §3.6).
+// settings of the voice, and the audio format.
 type VoicePreviewRequest struct {
 	// `mp3_44100_128` (audio/mpeg) or `ulaw_8000` (audio/basic).
 	OutputFormat *PreviewFormat `json:"output_format,omitempty"`
@@ -7656,7 +7648,7 @@ type VoiceSampleRemoved struct {
 
 // VoiceSampleView is the "VoiceSampleView" schema.
 //
-// One stored sample of a cloned voice (specs/15 §3.3, Decision P09-T03c).
+// One stored sample of a cloned voice.
 type VoiceSampleView struct {
 	CreatedAt  string `json:"created_at"`
 	DurationMs int64  `json:"duration_ms"`
@@ -7704,7 +7696,7 @@ type VoiceSettings struct {
 
 // VoiceSettingsPatch is the "VoiceSettingsPatch" schema.
 //
-// Per-call overrides of a voice's stored settings (specs/05 §3.2): only the sent keys apply.
+// Per-call overrides of a voice's stored settings: only the sent keys apply.
 type VoiceSettingsPatch struct {
 	SimilarityBoost *float64 `json:"similarity_boost,omitempty"`
 	Speed           *float64 `json:"speed,omitempty"`
@@ -7726,7 +7718,7 @@ type VoiceSettingsUpdate struct {
 
 // VoiceSettingsView is the "VoiceSettingsView" schema.
 //
-// The org's effective settings of a voice and where they come from (specs/15 §5).
+// The org's effective settings of a voice and where they come from.
 type VoiceSettingsView struct {
 	Settings VoiceSettings `json:"settings"`
 	// `org_override`: the org's override of a platform voice; `voice`: the voice's own.
@@ -7764,7 +7756,7 @@ type VoiceTestTokenResponse struct {
 
 // VoiceView is the "VoiceView" schema.
 //
-// A voice the org sees: a public platform voice or one of its own (specs/15 §3.1).
+// A voice the org sees: a public platform voice or one of its own.
 type VoiceView struct {
 	Accent *string `json:"accent"`
 	Age    *string `json:"age"`
@@ -7848,7 +7840,7 @@ type VolumeView struct {
 
 // WaitForResponseConfig is the "WaitForResponseConfig" schema.
 //
-// Wait for Response node config (§3.2.9).
+// Wait for Response node config.
 type WaitForResponseConfig struct {
 	MaxReprompts  *int64  `json:"maxReprompts,omitempty"`
 	OnTimeout     *string `json:"onTimeout,omitempty"`
@@ -7878,7 +7870,7 @@ func (v *WaitForResponseConfig) UnmarshalJSON(data []byte) error {
 
 // WarmTransfer is the "WarmTransfer" schema.
 //
-// Warm transfer settings (§3.2.2 “warm“).
+// Warm transfer settings.
 type WarmTransfer struct {
 	BriefingPrompt    *string           `json:"briefingPrompt,omitempty"`
 	HoldAudio         *string           `json:"holdAudio,omitempty"`
@@ -7937,7 +7929,7 @@ type WebhookAttempt struct {
 	At string `json:"at"`
 	// 1-based attempt number within the current attempt series.
 	Attempt int64 `json:"attempt"`
-	// Delivery error code (specs/19 §8), `null` on success.
+	// Delivery error code, `null` on success.
 	Error *string `json:"error"`
 	// Time until the response (or the timeout), when measured.
 	ResponseMs *int64 `json:"response_ms"`
@@ -7947,7 +7939,7 @@ type WebhookAttempt struct {
 
 // WebhookConfig is the "WebhookConfig" schema.
 //
-// Webhook node config (§3.2.1).
+// Webhook node config.
 type WebhookConfig struct {
 	Body             JSONValue         `json:"body,omitempty"`
 	Headers          map[string]string `json:"headers,omitempty"`
@@ -8092,7 +8084,7 @@ type WebhookEndpointView struct {
 
 // WebhookEventType is the "WebhookEventType" schema.
 //
-// One event type an endpoint can subscribe to (specs/19 §2).
+// One event type an endpoint can subscribe to.
 type WebhookEventType struct {
 	// The call event category the type is recorded under, `null` for non-call events.
 	Category *string `json:"category"`
@@ -8116,7 +8108,7 @@ type WebhookTestRequest struct {
 //
 // The outcome of the single, unrecorded test delivery.
 type WebhookTestResult struct {
-	// Delivery error code (specs/19 §8), `null` on success.
+	// Delivery error code, `null` on success.
 	Error      *string `json:"error"`
 	EventID    string  `json:"event_id"`
 	EventType  string  `json:"event_type"`
@@ -8260,7 +8252,7 @@ type WhatsAppTemplateView struct {
 
 // WidgetConfig is the "WidgetConfig" schema.
 //
-// “widgets.config“ (specs/22 §3).
+// “widgets.config“.
 type WidgetConfig struct {
 	AvatarURL          *string           `json:"avatar_url,omitempty"`
 	CollectContact     *string           `json:"collect_contact,omitempty"`
@@ -8293,7 +8285,7 @@ type WidgetCreate struct {
 	AgentPrompt *AgentPrompt `json:"agent_prompt,omitempty"`
 	// Hostnames (optional leading `*.` wildcard) whose pages may embed the widget; an empty list denies every origin in production and allows `localhost` locally. Stored lowercased without repeats.
 	AllowedDomains AllowedDomains `json:"allowed_domains,omitempty"`
-	// A WidgetConfig (specs/22 §3); a sent config replaces the stored one whole.
+	// A WidgetConfig; a sent config replaces the stored one whole.
 	Config *WidgetConfig `json:"config,omitempty"`
 	// Messages per minute per visitor (1-600).
 	MessagesPerMinute *int64 `json:"messages_per_minute,omitempty"`
@@ -8320,7 +8312,7 @@ type WidgetDeleted struct {
 
 // WidgetEmbedCode is the "WidgetEmbedCode" schema.
 //
-// The script tag of a widget with the Subresource Integrity hashes of its assets (specs/22 §4).
+// The script tag of a widget with the Subresource Integrity hashes of its assets.
 type WidgetEmbedCode struct {
 	// The HTML script tag snippet to paste into the host page.
 	HTML string `json:"html"`
@@ -8335,7 +8327,7 @@ type WidgetEmbedCode struct {
 
 // WidgetIdentitySecret is the "WidgetIdentitySecret" schema.
 //
-// A new identity secret, shown only in this response (specs/22 §5.3).
+// A new identity secret, shown only in this response.
 type WidgetIdentitySecret struct {
 	// Signs host `user_token` JWTs (HS256); null on an `Idempotency-Key` replay.
 	IdentitySecret *string `json:"identity_secret"`
@@ -8346,7 +8338,7 @@ type WidgetIdentitySecret struct {
 //
 // A visitor message sent over the HTTPS fallback.
 type WidgetMessageCreate struct {
-	// Unsigned visitor data, stored as thread metadata only (§5.3).
+	// Unsigned visitor data, stored as thread metadata only.
 	Metadata map[string]JSONValue `json:"metadata,omitempty"`
 	// 1-2000 characters after trimming.
 	Text string `json:"text"`
@@ -8391,7 +8383,7 @@ type WidgetSessionCreate struct {
 	PageURL string `json:"page_url"`
 	// The widget's `wgt_` embed key.
 	PublicKey string `json:"public_key"`
-	// HS256 JWT the host page signed with the widget identity secret (§5.3).
+	// HS256 JWT the host page signed with the widget identity secret.
 	UserToken *string `json:"user_token,omitempty"`
 	// The visitor id of an earlier session; a new one is assigned when null or malformed.
 	VisitorID *string `json:"visitor_id,omitempty"`
@@ -8415,7 +8407,7 @@ type WidgetSessionView struct {
 
 // WidgetTheme is the "WidgetTheme" schema.
 //
-// Colours, font, and corner radius of the widget (specs/22 §3).
+// Colours, font, and corner radius of the widget.
 type WidgetTheme struct {
 	BackgroundColor *string `json:"background_color,omitempty"`
 	BorderRadiusPx  *int64  `json:"border_radius_px,omitempty"`
@@ -8518,7 +8510,7 @@ type WidgetUpdate struct {
 	AgentPrompt *AgentPrompt `json:"agent_prompt,omitempty"`
 	// Hostnames (optional leading `*.` wildcard) whose pages may embed the widget; an empty list denies every origin in production and allows `localhost` locally. Stored lowercased without repeats.
 	AllowedDomains AllowedDomains `json:"allowed_domains,omitempty"`
-	// A WidgetConfig (specs/22 §3); a sent config replaces the stored one whole.
+	// A WidgetConfig; a sent config replaces the stored one whole.
 	Config *WidgetConfig `json:"config,omitempty"`
 	// Messages per minute per visitor (1-600).
 	MessagesPerMinute *int64 `json:"messages_per_minute,omitempty"`
@@ -8544,7 +8536,7 @@ type WidgetView struct {
 	// The stored WidgetConfig.
 	Config    map[string]any `json:"config"`
 	CreatedAt string         `json:"created_at"`
-	// Whether an identity secret exists (specs/22 §5.3).
+	// Whether an identity secret exists.
 	IdentitySecretSet bool    `json:"identity_secret_set"`
 	MessagesPerMinute int64   `json:"messages_per_minute"`
 	Name              string  `json:"name"`
@@ -8799,7 +8791,7 @@ func (r *VoicesCloneRequest) writeForm(w *multipart.Writer) error {
 
 // VoicesSamplesAddRequest is the multipart form of voices_samples_add.
 type VoicesSamplesAddRequest struct {
-	// Samples added to the voice's set (§4 rules); the set holds at most 25 samples of 5-600 s in total.
+	// Samples added to the voice's set; the set holds at most 25 samples of 5-600 s in total.
 	Files                 []File
 	RemoveBackgroundNoise *bool
 }

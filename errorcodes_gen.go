@@ -2,7 +2,7 @@
 
 package callmodal
 
-// Error codes of the API error catalog (specs/31 section 3), compared with Error.Code.
+// Error codes of the API error catalog, compared with Error.Code.
 const (
 	// CodeAuthFailure is AUTH_FAILURE (HTTP 401: Missing/invalid/revoked/expired API key or session).
 	CodeAuthFailure ErrorCode = "AUTH_FAILURE"
@@ -14,7 +14,7 @@ const (
 	CodeOrgSuspended ErrorCode = "ORG_SUSPENDED"
 	// CodeNotFound is NOT_FOUND (HTTP 404: Resource absent or belongs to another org (never reveal existence)).
 	CodeNotFound ErrorCode = "NOT_FOUND"
-	// CodeInvalidInput is INVALID_INPUT (HTTP 400: Validation failure; also creating an account without accepting the legal documents (field accept_terms, specs/04 §4.1 Decision B4)).
+	// CodeInvalidInput is INVALID_INPUT (HTTP 400: Validation failure; also creating an account without accepting the legal documents (field accept_terms)).
 	CodeInvalidInput ErrorCode = "INVALID_INPUT"
 	// CodeConflict is CONFLICT (HTTP 409: Unique constraint / state conflict (e.g. publishing a non-draft)).
 	CodeConflict ErrorCode = "CONFLICT"
@@ -44,7 +44,7 @@ const (
 	CodeNumberBlocked ErrorCode = "NUMBER_BLOCKED"
 	// CodeOutsideCallingHours is OUTSIDE_CALLING_HOURS (HTTP 400: Org enforces calling hours and destination local time is outside window).
 	CodeOutsideCallingHours ErrorCode = "OUTSIDE_CALLING_HOURS"
-	// CodeInsufficientCredits is INSUFFICIENT_CREDITS (HTTP 402: The available balance (balance − held + credit limit) does not cover the work: a call's hold, an SMS, a number, a credit transfer, or, outside calls, speech, knowledge base processing and chat, a widget reply, call analysis, eval runs and the pathway builder (specs/24 §5)).
+	// CodeInsufficientCredits is INSUFFICIENT_CREDITS (HTTP 402: The available balance (balance − held + credit limit) does not cover the work: a call's hold, an SMS, a number, a credit transfer, or, outside calls, speech, knowledge base processing and chat, a widget reply, call analysis, eval runs and the pathway builder).
 	CodeInsufficientCredits ErrorCode = "INSUFFICIENT_CREDITS"
 	// CodeInvalidPhoneNumber is INVALID_PHONE_NUMBER (HTTP 400: Not parseable to E.164 or not dialable).
 	CodeInvalidPhoneNumber ErrorCode = "INVALID_PHONE_NUMBER"
@@ -64,7 +64,7 @@ const (
 	CodeKBUnsupportedFile ErrorCode = "KB_UNSUPPORTED_FILE"
 	// CodeKBFileTooLarge is KB_FILE_TOO_LARGE (HTTP 413: > 50 MB).
 	CodeKBFileTooLarge ErrorCode = "KB_FILE_TOO_LARGE"
-	// CodeDNCImportTooLarge is DNC_IMPORT_TOO_LARGE (HTTP 413: DNC import CSV over 100 MiB ("The CSV is larger than 100 MiB.") or over 1 000 000 data rows ("An import holds at most 1,000,000 rows."); field is file (specs/23 §2.2 Decision P11-T01b)).
+	// CodeDNCImportTooLarge is DNC_IMPORT_TOO_LARGE (HTTP 413: DNC import CSV over 100 MiB ("The CSV is larger than 100 MiB.") or over 1 000 000 data rows ("An import holds at most 1,000,000 rows."); field is file).
 	CodeDNCImportTooLarge ErrorCode = "DNC_IMPORT_TOO_LARGE"
 	// CodeInvalidEncryptedKey is INVALID_ENCRYPTED_KEY (HTTP 400: Message: "Invalid encrypted_key." (BYO Telnyx)).
 	CodeInvalidEncryptedKey ErrorCode = "INVALID_ENCRYPTED_KEY"
@@ -86,7 +86,7 @@ const (
 	CodeCallNotFound ErrorCode = "CALL_NOT_FOUND"
 	// CodeBatchNotFound is BATCH_NOT_FOUND (HTTP 404).
 	CodeBatchNotFound ErrorCode = "BATCH_NOT_FOUND"
-	// CodeBatchTooLarge is BATCH_TOO_LARGE (HTTP 400: > 100 000 calls in one batch, or a POST /v2/batches/create body above 64 MiB (Decision 2026-11-11 P11-T02b, specs/17 §2)).
+	// CodeBatchTooLarge is BATCH_TOO_LARGE (HTTP 400: > 100 000 calls in one batch, or a POST /v2/batches/create body above 64 MiB).
 	CodeBatchTooLarge ErrorCode = "BATCH_TOO_LARGE"
 	// CodeBatchNotStoppable is BATCH_NOT_STOPPABLE (HTTP 409: Terminal batch).
 	CodeBatchNotStoppable ErrorCode = "BATCH_NOT_STOPPABLE"
@@ -94,7 +94,7 @@ const (
 	CodeChannelNotSupported ErrorCode = "CHANNEL_NOT_SUPPORTED"
 	// CodeSMSNotEnabled is SMS_NOT_ENABLED (HTTP 400: Number lacks SMS capability or 10DLC campaign not active for US long codes).
 	CodeSMSNotEnabled ErrorCode = "SMS_NOT_ENABLED"
-	// CodeWhatsappNotEnabled is WHATSAPP_NOT_ENABLED (HTTP 400: Number has no connected WhatsApp sender, or Telnyx does not report it ready (specs/21 §15)).
+	// CodeWhatsappNotEnabled is WHATSAPP_NOT_ENABLED (HTTP 400: Number has no connected WhatsApp sender, or Telnyx does not report it ready).
 	CodeWhatsappNotEnabled ErrorCode = "WHATSAPP_NOT_ENABLED"
 	// CodeWhatsappWindowClosed is WHATSAPP_WINDOW_CLOSED (HTTP 409: Free-form WhatsApp text more than 24 hours after the user's last WhatsApp message; send an approved template).
 	CodeWhatsappWindowClosed ErrorCode = "WHATSAPP_WINDOW_CLOSED"
@@ -114,7 +114,7 @@ const (
 	CodeSampleInvalid ErrorCode = "SAMPLE_INVALID"
 	// CodeGuardRailLimit is GUARD_RAIL_LIMIT (HTTP 400: More than 5 custom guard rails).
 	CodeGuardRailLimit ErrorCode = "GUARD_RAIL_LIMIT"
-	// CodeFeatureNotInPlan is FEATURE_NOT_IN_PLAN (HTTP 403: The plan does not include the feature (such as citations, custom guard rails, number pools, experiments) or its limit is reached (knowledge bases and their documents); or a new sub-account's org_plan ranks above its parent's plan (specs/24 §2)).
+	// CodeFeatureNotInPlan is FEATURE_NOT_IN_PLAN (HTTP 403: The plan does not include the feature (such as citations, custom guard rails, number pools, experiments) or its limit is reached (knowledge bases and their documents); or a new sub-account's org_plan ranks above its parent's plan).
 	CodeFeatureNotInPlan ErrorCode = "FEATURE_NOT_IN_PLAN"
 	// CodeCustomCodeError is CUSTOM_CODE_ERROR (HTTP 400: Custom code node failed validation (syntax) at publish time).
 	CodeCustomCodeError ErrorCode = "CUSTOM_CODE_ERROR"
@@ -138,7 +138,7 @@ const (
 	CodeReauthRequired ErrorCode = "REAUTH_REQUIRED"
 	// CodeAuthLocked is AUTH_LOCKED (HTTP 429: Too many failed login attempts; Retry-After set).
 	CodeAuthLocked ErrorCode = "AUTH_LOCKED"
-	// CodePayloadTooLarge is PAYLOAD_TOO_LARGE (HTTP 413: Request body above the generic cap ("Request body is too large."): 1 MiB JSON, 50 MiB multipart, larger caps for route families with their own limits (specs/28 §5 Decision P19-T05)).
+	// CodePayloadTooLarge is PAYLOAD_TOO_LARGE (HTTP 413: Request body above the generic cap ("Request body is too large."): 1 MiB JSON, 50 MiB multipart, larger caps for route families with their own limits).
 	CodePayloadTooLarge ErrorCode = "PAYLOAD_TOO_LARGE"
 	// CodeURITooLong is URI_TOO_LONG (HTTP 414: Request URL (path + query) above 8 KiB ("Request URL is too long.")).
 	CodeURITooLong ErrorCode = "URI_TOO_LONG"

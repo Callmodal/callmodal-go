@@ -1,12 +1,15 @@
 # CallModal Go SDK
 
+> **CallModal isn't open for sign-ups yet**, so API keys and calls aren't available. These are early releases.
+> [Join the waitlist](https://callmodal.com/waitlist) and we'll email you when it opens.
+
 The Go client for the [CallModal API](https://docs.callmodal.com): place and control phone calls, build
 Conversational Pathways, run batches, manage numbers, knowledge bases, voices, SMS, memory, agents, webhooks and
 billing, and verify webhook signatures.
 
 - Zero third-party dependencies (standard library only), Go 1.23 or newer.
 - `context.Context` on every call, functional options for the client and for each request.
-- Typed request and response structs generated from `openapi/openapi.json`, one method per API operation
+- Typed request and response structs generated from the API's OpenAPI document, one method per API operation
   (all 340 operations of the document).
 - Automatic retries with full-jitter exponential backoff that honour `Retry-After`; an `Idempotency-Key` on
   every POST so a retried request never runs twice.
@@ -16,18 +19,15 @@ billing, and verify webhook signatures.
 
 ## Install
 
+No version is tagged yet, so `go get callmodal.com/sdk/go` does not work. Today, clone the repository next to
+your module and point Go at the checkout. In your module's directory, run:
+
 ```sh
-go get callmodal.com/sdk/go
+git clone https://github.com/Callmodal/callmodal-go ../callmodal-go
+go mod edit -require=callmodal.com/sdk/go@v0.0.0 -replace=callmodal.com/sdk/go=../callmodal-go
 ```
 
 The module path is `callmodal.com/sdk/go` (package `callmodal`; webhook helpers in `callmodal.com/sdk/go/webhook`).
-Until the first release is published, use a checkout of the source repository with a `replace` directive in your
-`go.mod`:
-
-```
-require callmodal.com/sdk/go v0.0.0
-replace callmodal.com/sdk/go => /path/to/checkout/sdks/go
-```
 
 ## Quick start
 
@@ -62,6 +62,9 @@ func main() {
 	fmt.Println(call.CallID, call.Status)
 }
 ```
+
+Next: the [Go SDK guide](https://docs.callmodal.com/sdks/go/) and the runnable programs in
+[`examples/`](https://github.com/Callmodal/callmodal-go/tree/main/examples) (see [Examples](#examples)).
 
 ## Client options
 
@@ -227,8 +230,7 @@ func handle(w http.ResponseWriter, r *http.Request) {
 
 `X-CM-Signature: t=<unix>,v1=<hex HMAC-SHA256(secret, "<t>." + raw body)>` is checked first (any `v1` matches
 during a secret rotation; 5 minute tolerance, `webhook.WithTolerance` to change it), then the compat
-`X-Webhook-Signature`. `webhook.Sign` produces the server's headers for testing your handler. The tests verify
-the shared vectors in `openapi/fixtures/webhook_signature_vectors.json` that the server signer also asserts.
+`X-Webhook-Signature`. `webhook.Sign` produces the server's headers for testing your handler.
 
 ## Examples
 
@@ -239,12 +241,14 @@ the shared vectors in `openapi/fixtures/webhook_signature_vectors.json` that the
 ## Development
 
 ```sh
-cd sdks/go
-python3 internal/gen/generate.py          # regenerate models_gen.go, operations_gen.go, errorcodes_gen.go
-python3 internal/gen/generate.py --check  # fail when they are stale
 gofmt -l . && go vet ./... && go test -race ./...
 ```
 
-The generator reads `openapi/openapi.json` and `specs/31-error-catalog.md` and pipes its output through `gofmt`.
-`TestOperationCoverage` checks that every operationId of the document has exactly one method and
-`TestGeneratedFilesUpToDate` runs the drift check when `python3` and `gofmt` are available.
+## Help and contributing
+
+- Documentation: <https://docs.callmodal.com>
+- Questions: open an issue, or write to support@callmodal.com
+- Security: please don't open a public issue; write to security@callmodal.com
+
+This repository is generated from CallModal's platform repository, so a pull request here is applied there and
+arrives with the next sync.

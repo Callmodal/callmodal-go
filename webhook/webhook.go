@@ -1,4 +1,4 @@
-// Package webhook verifies CallModal webhook signatures (specs/19 section 8) exactly as the server signs them.
+// Package webhook verifies CallModal webhook signatures exactly as the server signs them.
 //
 // X-CM-Signature is "t=<unix seconds>,v1=<hex HMAC-SHA256(secret, "<t>." + raw body)>[,v1=...]", with one v1 per
 // active secret while a secret rotates; any match is accepted when t is within the tolerance of now (default
@@ -176,7 +176,7 @@ func Verify(payload []byte, header http.Header, secret string, opts ...Option) (
 // Kind names the shape of a verified webhook body.
 type Kind string
 
-// Webhook shapes, chosen by the keys of the body (specs/26 Decision P18-T02a item 6).
+// Webhook shapes, chosen by the keys of the body.
 const (
 	KindEnvelope    Kind = "envelope"     // id + type + data: EnvelopeEventWebhook
 	KindBatchStatus Kind = "batch_status" // batch_id + phase: BatchStatusWebhook

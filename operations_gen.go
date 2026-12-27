@@ -699,7 +699,7 @@ type CallsRecordingParams struct {
 
 // CallsSendParams holds the query and header parameters of calls_send.
 type CallsSendParams struct {
-	// Selects the org's BYO Telnyx account (specs/05 §2).
+	// Selects the org's BYO Telnyx account.
 	EncryptedKey *string `header:"encrypted_key"`
 }
 
